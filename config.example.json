@@ -1,0 +1,6 @@
+{
+  "agents": {"defaults": {"model": "qwen-local", "restrict_to_workspace": true}},
+  "model_list": [
+    {"model_name": "qwen-local", "model": "ollama/qwen2.5:1.5b", "api_base": "http://127.0.0.1:11434/v1"}
+  ]
+}

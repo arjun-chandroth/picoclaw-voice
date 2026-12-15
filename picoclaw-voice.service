@@ -1,0 +1,15 @@
+[Unit]
+Description=PicoClaw desktop voice assistant
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.picoclaw/voice_wake_daemon.py
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=6s
+CPUAccounting=yes
+MemoryAccounting=yes
+MemoryHigh=2500M
+TasksMax=256
+Environment=OMP_NUM_THREADS=4

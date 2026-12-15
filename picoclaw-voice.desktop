@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=PicoClaw Voice Assistant
+Comment=Start the local wake listener and system tray
+Exec=/usr/bin/systemctl --user start picoclaw-voice.service
+Terminal=false
+X-GNOME-Autostart-enabled=true

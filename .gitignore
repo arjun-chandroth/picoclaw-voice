@@ -1,0 +1,8 @@
+__pycache__/
+*.py[co]
+.env*
+config.json
+*.sqlite3*
+*.key
+*.onnx
+*.bin

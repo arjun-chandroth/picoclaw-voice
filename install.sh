@@ -28,8 +28,8 @@ pip_to() {
     target=$1; shift
     /usr/bin/python3 -m pip install --upgrade --target "$app/$target" "$@"
 }
-pip_to voice-deps vosk webrtcvad-wheels piper-tts 'websockets>=14,<16'
-pip_to whisper-deps faster-whisper
+pip_to voice-deps vosk webrtcvad-wheels piper-tts==1.8.0 'websockets>=14,<16'
+pip_to whisper-deps faster-whisper==1.2.1
 download() {
     local url=$1 dest=$2
     [[ -s "$dest" ]] && return 0
@@ -54,6 +54,22 @@ done
 if [[ "${PICOCLAW_INSTALL_CUDA:-0}" == 1 ]]; then
     whisper small
     pip_to cuda-voice-deps --no-deps 'nvidia-cublas-cu12>=12,<13' 'nvidia-cudnn-cu12==9.6.0.74'
+fi
+if [[ "${PICOCLAW_INSTALL_EXTRAS:-0}" == 1 ]]; then
+    pip_to moonshine-deps moonshine-voice==0.1.6
+    PYTHONPATH="$app/moonshine-deps" /usr/bin/python3 - "$app" <<'PYTHON'
+from pathlib import Path
+import sys
+from moonshine_voice import ModelArch, get_model_for_language
+app = Path(sys.argv[1])
+model, _ = get_model_for_language("en", ModelArch.SMALL_STREAMING, cache_root=app / "moonshine-models")
+(app / "moonshine-small-model.path").write_text(str(model) + "\n")
+PYTHON
+    pip_to kokoro-deps kokoro-onnx==0.6.1
+    mkdir -p "$app/voices/kokoro"
+    for file in kokoro-v1.0.int8.onnx voices-v1.0.bin; do
+        download "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$file" "$app/voices/kokoro/$file"
+    done
 fi
 if [[ ! -e "$app/config.json" ]]; then
     install -m 600 "$repo/config.example.json" "$app/config.json"

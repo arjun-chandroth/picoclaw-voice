@@ -37,4 +37,4 @@ ollama list
 
 To stop voice and disable login startup, run `systemctl --user stop picoclaw-voice.service` and remove `~/.config/autostart/picoclaw-voice.desktop`. This keeps your settings and conversations.
 
-The installer includes the standard Vosk, Whisper and Piper route. Optional Moonshine captions, Kokoro voices, and cloud backends require their own models or credentials. PicoClaw upstream is distributed under its [MIT license](https://github.com/sipeed/picoclaw/blob/d18a319b0ccaeea00618c22d25e6bb6baa57df0f/LICENSE). Downloaded models follow their upstream terms.
+The installer includes the standard Vosk, Whisper and Piper route. Run `PICOCLAW_INSTALL_EXTRAS=1 ./install.sh` to download optional Moonshine and Kokoro models. Cloud backends require your own credentials. PicoClaw upstream is distributed under its [MIT license](https://github.com/sipeed/picoclaw/blob/d18a319b0ccaeea00618c22d25e6bb6baa57df0f/LICENSE). Downloaded models follow their upstream terms.
